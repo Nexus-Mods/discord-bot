@@ -46,7 +46,8 @@ const main: DiscordEventInterface = {
                 const latestBotMessage = currentMessages.find((m) => m.author.id === client.user?.id);
                 if (latestBotMessage && latestBotMessage.editable) {
                     const prevCount = latestBotMessage.content.replace(' account(s) banned for spam.', ''); // Should give a number;
-                    const newCount = Number(prevCount.trim()) + 1;
+                    let newCount = Number(prevCount.replace(',', '').trim()) + 1;
+                    if (isNaN(newCount)) newCount = 1000;
                     await latestBotMessage.edit(`${newCount.toLocaleString()} account(s) banned for spam.`);
                 }
                 else await channel.send(`1 account(s) banned for spam.`);
